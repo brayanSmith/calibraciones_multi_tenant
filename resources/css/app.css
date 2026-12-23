@@ -1,0 +1,662 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.87 0 0);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.87 0 0);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.145 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.145 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.985 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
+    --border: oklch(0.269 0 0);
+    --input: oklch(0.269 0 0);
+    --ring: oklch(0.439 0 0);
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.985 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.269 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    /* El scroll del menú lateral toma el color del texto del menú (que sigue al color
+       de la barra de navegación de la empresa), en lugar del gris del navegador. */
+    [data-slot='sidebar-content'] {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(
+                in srgb,
+                var(--sidebar-foreground) 40%,
+                transparent
+            )
+            transparent;
+    }
+
+    [data-slot='sidebar-content']::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    [data-slot='sidebar-content']::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    [data-slot='sidebar-content']::-webkit-scrollbar-thumb {
+        border-radius: 9999px;
+        background-color: color-mix(
+            in srgb,
+            var(--sidebar-foreground) 40%,
+            transparent
+        );
+    }
+}
+
+/* Calendario de la agenda (FullCalendar): bordes suaves, día actual en círculo y eventos tipo "pastilla". */
+.agenda-cal {
+    --fc-border-color: color-mix(in oklab, var(--border) 60%, transparent);
+    --fc-page-bg-color: transparent;
+    --fc-neutral-bg-color: var(--muted);
+    --fc-today-bg-color: transparent;
+    --fc-event-border-color: transparent;
+    --fc-list-event-hover-bg-color: var(--muted);
+}
+
+.agenda-cal .fc-theme-standard td,
+.agenda-cal .fc-theme-standard th,
+.agenda-cal .fc-theme-standard .fc-scrollgrid {
+    border-color: var(--fc-border-color);
+}
+
+.agenda-cal .fc-scrollgrid {
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.agenda-cal .fc-toolbar {
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.agenda-cal .fc-toolbar-title::first-letter {
+    text-transform: uppercase;
+}
+
+.agenda-cal .fc-toolbar-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-transform: lowercase;
+}
+
+.agenda-cal .fc-button {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    box-shadow: none;
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    padding: 0.35rem 0.75rem;
+    text-transform: capitalize;
+}
+
+.agenda-cal .fc-button:hover {
+    background: var(--muted);
+    color: var(--foreground);
+}
+
+.agenda-cal .fc-button:focus {
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 50%, transparent);
+}
+
+.agenda-cal .fc-button-primary:not(:disabled).fc-button-active,
+.agenda-cal .fc-button-primary:not(:disabled):active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.agenda-cal .fc-button-primary:disabled {
+    background: var(--background);
+    border-color: var(--border);
+    color: var(--muted-foreground);
+    opacity: 0.6;
+}
+
+.agenda-cal .fc-button-group > .fc-button {
+    border-radius: 0;
+}
+
+.agenda-cal .fc-button-group > .fc-button:first-child {
+    border-radius: calc(var(--radius) - 2px) 0 0 calc(var(--radius) - 2px);
+}
+
+.agenda-cal .fc-button-group > .fc-button:last-child {
+    border-radius: 0 calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0;
+}
+
+.agenda-cal .fc-col-header-cell {
+    background: var(--muted);
+}
+
+.agenda-cal .fc-col-header-cell-cushion {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 0.6rem 0.25rem;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.agenda-cal .fc-daygrid-day {
+    transition: background-color 0.15s;
+}
+
+.agenda-cal .fc-daygrid-day:hover {
+    background: color-mix(in oklab, var(--muted) 60%, transparent);
+    cursor: pointer;
+}
+
+.agenda-cal .fc-day-other .fc-daygrid-day-top {
+    opacity: 0.4;
+}
+
+.agenda-cal .fc-daygrid-day-number {
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    padding: 0.4rem 0.5rem;
+    text-decoration: none;
+}
+
+.agenda-cal .fc-day-today .fc-daygrid-day-number {
+    align-items: center;
+    background: var(--primary);
+    border-radius: 9999px;
+    color: var(--primary-foreground);
+    display: inline-flex;
+    font-weight: 600;
+    height: 1.625rem;
+    justify-content: center;
+    margin: 0.3rem;
+    padding: 0;
+    width: 1.625rem;
+}
+
+.agenda-cal .fc-day-today {
+    background: color-mix(in oklab, var(--primary) 5%, transparent);
+}
+
+.agenda-cal .fc-daygrid-event {
+    border-radius: 0.375rem;
+    margin: 1px 0.3rem;
+}
+
+.agenda-cal .fc-event {
+    cursor: pointer;
+    transition:
+        transform 0.12s,
+        box-shadow 0.12s;
+}
+
+.agenda-cal .fc-event:hover {
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+    transform: translateY(-1px);
+}
+
+.agenda-cal .fc-daygrid-more-link {
+    color: var(--muted-foreground);
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin: 0 0.4rem;
+}
+
+.agenda-cal .fc-list {
+    border-color: var(--fc-border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.agenda-cal .fc-list-day-cushion {
+    background: var(--muted);
+    text-transform: capitalize;
+}
+
+.agenda-cal .fc-list-empty {
+    background: transparent;
+    color: var(--muted-foreground);
+}
+
+.agenda-cal .fc-popover {
+    background: var(--popover);
+    border-color: var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+}
+
+.agenda-cal .fc-popover-header {
+    background: var(--muted);
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* FullCalendar fija el color del texto en el contenido del evento; que herede el de la pastilla. */
+.agenda-cal .fc-event-main,
+.agenda-cal .fc-event-main-frame,
+.agenda-cal .fc-list-event-title a {
+    color: inherit;
+}
+
+/* Vista semanal sin horas: las tareas son de día completo, así que las celdas son más altas. */
+.agenda-cal .fc-dayGridWeek-view .fc-daygrid-day-frame {
+    min-height: 14rem;
+}
+
+/*
+ * Recorridos guiados (driver.js, ver lib/recorrido.ts) con los colores de la app, también
+ * en modo oscuro. Dos clases para ganarle a driver.css, que se carga después.
+ */
+:root {
+    --recorrido-acento: oklch(0.588 0.158 241.966);
+    --recorrido-acento-texto: oklch(1 0 0);
+    --recorrido-acento-suave: oklch(0.951 0.026 236.824);
+}
+
+.dark {
+    --recorrido-acento: oklch(0.746 0.16 232.661);
+    --recorrido-acento-texto: oklch(0.205 0 0);
+    --recorrido-acento-suave: oklch(0.293 0.066 243.157);
+}
+
+.driver-popover.recorrido-popover {
+    font-family: var(--font-sans);
+    color: var(--popover-foreground);
+    background-color: var(--popover);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    box-shadow:
+        0 24px 48px -16px rgb(0 0 0 / 0.35),
+        0 4px 12px -4px rgb(0 0 0 / 0.12);
+    width: min(340px, calc(100vw - 2rem));
+    min-width: 0;
+    max-width: none;
+    padding: 1.125rem 1.25rem 1rem;
+}
+
+/* La bienvenida (sin elemento) va más ancha y centrada. */
+.driver-popover.recorrido-popover.recorrido-centrado {
+    width: min(390px, calc(100vw - 2rem));
+    padding-top: 1.5rem;
+    text-align: center;
+}
+
+/* Cabecera: ícono + "Paso 2 de 5" con su pista de avance. */
+.recorrido-popover .recorrido-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    /* Deja libre la X de cerrar. */
+    padding-right: 1.75rem;
+    margin-bottom: 0.875rem;
+}
+
+.recorrido-centrado .recorrido-cabecera {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-right: 0;
+}
+
+.recorrido-popover .recorrido-icono {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    border-radius: 0.75rem;
+    color: var(--recorrido-acento);
+    background-color: var(--recorrido-acento-suave);
+    animation: recorrido-entrada 0.35s ease both;
+}
+
+.recorrido-popover .recorrido-icono svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.recorrido-centrado .recorrido-icono {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1.125rem;
+    animation:
+        recorrido-entrada 0.35s ease both,
+        recorrido-latido-icono 2.4s 0.4s ease-in-out infinite;
+}
+
+.recorrido-centrado .recorrido-icono svg {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+.recorrido-popover .recorrido-avance {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.recorrido-centrado .recorrido-avance {
+    width: 60%;
+    align-items: center;
+}
+
+.recorrido-popover .recorrido-paso {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--recorrido-acento);
+}
+
+.recorrido-popover .recorrido-pista {
+    width: 100%;
+    height: 0.375rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: var(--recorrido-acento-suave);
+}
+
+.recorrido-popover .recorrido-pista span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--recorrido-acento);
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.recorrido-popover .driver-popover-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    animation: recorrido-entrada 0.35s 0.05s ease both;
+}
+
+.recorrido-popover .driver-popover-description {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--muted-foreground);
+    animation: recorrido-entrada 0.35s 0.1s ease both;
+}
+
+.recorrido-popover .driver-popover-close-btn {
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    font-size: 1.125rem;
+    line-height: 1;
+    color: var(--muted-foreground);
+    transition: background-color 0.2s ease;
+}
+
+.recorrido-popover .driver-popover-close-btn:hover,
+.recorrido-popover .driver-popover-close-btn:focus-visible {
+    color: var(--popover-foreground);
+    background-color: var(--muted);
+}
+
+/* Pie: separado por una línea, con Anterior a la izquierda y Siguiente a la derecha. */
+.recorrido-popover .driver-popover-footer {
+    margin-top: 1rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--border);
+}
+
+.recorrido-popover .driver-popover-progress-text {
+    display: none !important;
+}
+
+.recorrido-popover .driver-popover-navigation-btns {
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.recorrido-popover .driver-popover-navigation-btns button + button {
+    margin-inline-start: 0;
+}
+
+/* En el primer paso no hay "Anterior": se oculta pero guarda su lugar. */
+.recorrido-popover .driver-popover-prev-btn.driver-popover-btn-disabled {
+    visibility: hidden;
+}
+
+.recorrido-popover .driver-popover-footer-btn {
+    color: var(--muted-foreground);
+    background-color: transparent;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    text-shadow: none;
+    transition:
+        background-color 0.2s ease,
+        filter 0.2s ease,
+        transform 0.1s ease;
+}
+
+.recorrido-popover .driver-popover-footer-btn:hover,
+.recorrido-popover .driver-popover-footer-btn:focus-visible {
+    color: var(--popover-foreground);
+    background-color: var(--muted);
+}
+
+.recorrido-popover .driver-popover-footer-btn:active {
+    transform: scale(0.96);
+}
+
+.recorrido-popover .driver-popover-next-btn,
+.recorrido-popover .driver-popover-next-btn:hover,
+.recorrido-popover .driver-popover-next-btn:focus-visible {
+    padding-inline: 1.125rem;
+    color: var(--recorrido-acento-texto);
+    background-color: var(--recorrido-acento);
+    font-weight: 600;
+    box-shadow: 0 8px 18px -8px var(--recorrido-acento);
+}
+
+.recorrido-popover .driver-popover-next-btn:hover {
+    filter: brightness(1.08);
+}
+
+.recorrido-centrado .driver-popover-navigation-btns {
+    justify-content: center;
+}
+
+.recorrido-centrado .driver-popover-prev-btn {
+    display: none !important;
+}
+
+.recorrido-popover .driver-popover-arrow-side-left {
+    border-left-color: var(--popover);
+}
+
+.recorrido-popover .driver-popover-arrow-side-right {
+    border-right-color: var(--popover);
+}
+
+.recorrido-popover .driver-popover-arrow-side-top {
+    border-top-color: var(--popover);
+}
+
+.recorrido-popover .driver-popover-arrow-side-bottom {
+    border-bottom-color: var(--popover);
+}
+
+/* La sección resaltada late: un borde del color del recorrido y una onda que se expande. */
+.driver-active .driver-active-element {
+    outline: 2px solid var(--recorrido-acento);
+    outline-offset: 2px;
+    animation: recorrido-pulso 1.8s ease-out infinite;
+}
+
+@keyframes recorrido-pulso {
+    0% {
+        box-shadow: 0 0 0 0
+            color-mix(in oklch, var(--recorrido-acento) 55%, transparent);
+    }
+
+    70% {
+        box-shadow: 0 0 0 9px transparent;
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
+@keyframes recorrido-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+@keyframes recorrido-latido-icono {
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .recorrido-popover *,
+    .driver-active .driver-active-element {
+        animation: none !important;
+        transition: none !important;
+    }
+}

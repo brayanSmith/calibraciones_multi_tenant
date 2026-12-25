@@ -20,9 +20,13 @@ return new class extends Migration
             $table->text('two_factor_secret')->nullable();
             $table->text('two_factor_recovery_codes')->nullable();
             $table->timestamp('two_factor_confirmed_at')->nullable();
-            $table->unsignedBigInteger('tenant_id')->nullable();
+            // Nulo solo en administradores de plataforma y usuarios que aún no tienen laboratorio.
+            $table->foreignId('tenant_id')->nullable()->constrained('tenants')->restrictOnDelete();
             $table->boolean('is_platform_admin')->default(false);
             $table->boolean('must_change_password')->default(false);
+            // Recorridos guiados del laboratorio que el usuario ya vio (ver RecorridoLaboratorio), para
+            // mostrárselos solos solo la primera vez, en cualquier dispositivo.
+            $table->json('recorridos_vistos')->nullable();
             $table->string('firma')->nullable(); // Imagen de la firma del usuario, para los PDF
             $table->string('foto')->nullable();
             $table->rememberToken();

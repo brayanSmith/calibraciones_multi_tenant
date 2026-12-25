@@ -652,7 +652,7 @@ test('al finalizar una calibracion se genera y guarda su certificado PDF', funct
 
     $ruta = $calibracion->refresh()->pdf_certificado;
 
-    expect($ruta)->toBe("certificados/calibraciones/{$this->tenant->id}/calibracion-{$calibracion->id}.pdf");
+    expect($ruta)->toMatch("#^certificados/calibraciones/{$this->tenant->id}/calibracion-{$calibracion->id}-[A-Za-z0-9]{40}\.pdf$#");
     Storage::disk('public')->assertExists($ruta);
     expect(Storage::disk('public')->get($ruta))->toStartWith('%PDF');
 });
@@ -727,7 +727,7 @@ test('actualizar el certificado emite una nueva version y conserva la anterior',
 
     $calibracion->refresh();
 
-    expect($calibracion->pdf_certificado)->toBe("certificados/calibraciones/{$this->tenant->id}/calibracion-{$calibracion->id}-a.pdf");
+    expect($calibracion->pdf_certificado)->toMatch("#^certificados/calibraciones/{$this->tenant->id}/calibracion-{$calibracion->id}-a-[A-Za-z0-9]{40}\.pdf$#");
     Storage::disk('public')->assertExists($original);
     Storage::disk('public')->assertExists($calibracion->pdf_certificado);
 });

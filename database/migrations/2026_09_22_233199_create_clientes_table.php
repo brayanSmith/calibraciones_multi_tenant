@@ -19,9 +19,20 @@ return new class extends Migration
             $table->string('email');
             $table->string('telefono')->nullable();
             $table->string('direccion')->nullable();
+            // Acceso del cliente al portal (ver PortalAuthController): su usuario (único en toda la
+            // plataforma, para saber de qué laboratorio es al iniciar sesión), su contraseña y si el
+            // laboratorio le tiene habilitado el acceso.
+            $table->string('portal_usuario', 100)->nullable()->unique();
+            $table->string('portal_password')->nullable();
+            $table->boolean('portal_activo')->default(false);
+            $table->timestamp('portal_ultimo_acceso')->nullable();
+            // Recorridos guiados del portal que el cliente ya vio (ver RecorridoPortal), para
+            // mostrárselos solos solo la primera vez, en cualquier dispositivo.
+            $table->json('portal_recorridos_vistos')->nullable();
             $table->foreignId('tenant_id')->constrained('tenants')->onDelete('cascade');
             $table->timestamps();
             $table->softDeletes();
+            $table->rememberToken();
 
             $table->unique(['tenant_id', 'email']);
             // El número de documento identifica al cliente dentro del tenant (por ejemplo, al importar equipos).

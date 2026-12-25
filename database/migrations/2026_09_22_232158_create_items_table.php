@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('codigo');
             $table->string('nombre');
+            $table->string('fabricante')->nullable();
+            $table->string('numero_parte')->nullable();
             $table->string('descripcion')->nullable();
             $table->string('ubicacion')->nullable();
             $table->decimal('precio_unitario', 10, 2)->nullable();

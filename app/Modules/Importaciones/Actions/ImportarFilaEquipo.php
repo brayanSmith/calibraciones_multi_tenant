@@ -65,7 +65,12 @@ class ImportarFilaEquipo extends ImportadorFila
     {
         $datos = $this->validarFila($this->completarEspecificacion($this->normalizar($valores)));
 
-        if (Equipo::withTrashed()->whereRaw('LOWER(codigo) = ?', [Str::lower($datos['codigo'])])->exists()) {
+        $codigoEnUso = Equipo::withTrashed()
+            ->where('tenant_id', $this->tenantId)
+            ->whereRaw('LOWER(codigo) = ?', [Str::lower($datos['codigo'])])
+            ->exists();
+
+        if ($codigoEnUso) {
             throw ValidationException::withMessages([
                 'codigo' => "Ya existe un equipo con el código {$datos['codigo']}.",
             ]);

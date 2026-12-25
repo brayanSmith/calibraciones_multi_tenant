@@ -19,7 +19,8 @@ return new class extends Migration
             $table->enum('tipo_mantenimiento', ['PREVENTIVO', 'CORRECTIVO']);
             $table->date('fecha_mantenimiento');
             $table->text('descripcion')->nullable();
-            $table->enum('estado_inicial_equipo', ['OPERATIVO', 'FUERA_DE_SERVICIO'])->nullable();
+            $table->string('estado_inicial_equipo', 20)->nullable(); // OPERATIVO o INOPERATIVO
+            $table->text('observaciones_estado_inicial')->nullable();
             $table->enum('estado_final_equipo', ['OPERATIVO', 'FUERA_DE_SERVICIO'])->nullable();
             $table->enum('estado_mantenimiento', ['PENDIENTE', 'EN_PROCESO', 'FALTA_REPUESTOS', 'FINALIZADO'])->default('PENDIENTE');
             $table->foreignId('tecnico_id')->constrained('users')->onDelete('cascade');

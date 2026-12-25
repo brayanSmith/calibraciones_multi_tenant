@@ -18,10 +18,19 @@ return new class extends Migration
             $table->enum('frecuencia', ['SEMANAL', 'MENSUAL'])->default('SEMANAL');
             $table->unsignedTinyInteger('dia_semana')->nullable(); // 1 = lunes ... 7 = domingo (ISO), si es SEMANAL
             $table->unsignedTinyInteger('dia_mes')->nullable(); // 1 a 28, si es MENSUAL
+            $table->string('mes_aviso', 10)->default('ACTUAL');
             $table->string('hora_envio', 5)->default('08:00'); // HH:MM en UTC
             $table->unsignedSmallInteger('dias_anticipacion')->default(30); // Rango de "próximos a vencer"
             $table->boolean('enviar_a_clientes')->default(true); // Cada cliente recibe sus equipos
             $table->boolean('enviar_resumen_bahia')->default(true); // Cada usuario de bahia_user recibe los de sus bahías
+            $table->json('correos_copia')->nullable();
+            $table->string('asunto_cliente', 150)->nullable();
+            $table->text('mensaje_cliente')->nullable();
+            $table->string('asunto_bahia', 150)->nullable();
+            $table->text('mensaje_bahia')->nullable();
+            // Null: se usa la plantilla predeterminada (asunto_* y mensaje_* del recordatorio).
+            $table->foreignId('plantilla_cliente_id')->nullable()->constrained('recordatorio_plantillas')->nullOnDelete();
+            $table->foreignId('plantilla_bahia_id')->nullable()->constrained('recordatorio_plantillas')->nullOnDelete();
             $table->timestamp('ultimo_envio_at')->nullable();
             $table->foreignId('tenant_id')->unique()->constrained('tenants')->onDelete('cascade');
             $table->timestamps();

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('nombre');
             $table->enum('categoria', ['INGRESO', 'MANTENIMIENTO', 'CALIBRACION', 'SALIDA']);
             $table->boolean('inactivar_equipo')->default(false);
+            $table->boolean('es_motivo_cancelacion')->default(false);
             $table->foreignId('tenant_id')->constrained('tenants')->onDelete('cascade');
             $table->timestamps();
             $table->softDeletes();

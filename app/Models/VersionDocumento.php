@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * Un PDF emitido de un mantenimiento (informe) o de una calibración (certificado). El
@@ -103,8 +104,9 @@ class VersionDocumento extends Model
         $numero = $ultima ? $ultima->numero + 1 : 0;
         $letra = self::letra($numero);
         $codigo = self::codigoBase($documento::class, $documento->id).($letra !== '' ? "-{$letra}" : '');
-        $nombre = class_basename($documento).'-'.$documento->id.($letra !== '' ? "-{$letra}" : '');
-        $ruta = "{$carpeta}/{$documento->tenant_id}/".strtolower($nombre).'.pdf';
+        $nombre = strtolower(class_basename($documento).'-'.$documento->id.($letra !== '' ? "-{$letra}" : ''));
+        // El disco es público: con la parte al azar nadie puede adivinar la URL de los PDF de otro laboratorio.
+        $ruta = "{$carpeta}/{$documento->tenant_id}/{$nombre}-".Str::random(40).'.pdf';
 
         Storage::disk('public')->put($ruta, $generarPdf($codigo));
 

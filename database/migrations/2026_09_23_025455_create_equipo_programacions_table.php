@@ -44,6 +44,8 @@ return new class extends Migration
             $table->text('observacion_no_ingreso')->nullable(); // Detalle adicional opcional
             $table->boolean('re_agendar')->default(false); // Solo tiene sentido junto con novedad_ingreso_id
             $table->json('datos_re_agendamiento')->nullable(); // Fecha del próximo agendamiento, si re_agendar es true
+            // La programación no recibida de la que sale esta, al re-agendar el equipo.
+            $table->foreignId('re_agendada_de_id')->nullable()->constrained('equipo_programacions')->nullOnDelete();
             $table->foreignId('tenant_id')->constrained('tenants')->onDelete('cascade');
             $table->timestamps();
             $table->softDeletes();

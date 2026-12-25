@@ -1,27 +1,17 @@
 <?php
 
-use App\Models\VersionDocumento;
-use App\Modules\Calibraciones\Models\Calibracion;
-use App\Modules\Mantenimientos\Models\Mantenimiento;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
     /**
      * Cada PDF que se emite de un mantenimiento (informe) o de una calibración (certificado):
-     * el original y las correcciones (-A, -B, ...), para poder consultar las anteriores. Los
-     * PDF que ya existían quedan como la versión original.
+     * el original y las correcciones (-A, -B, ...), para poder consultar las anteriores.
      */
     public function up(): void
     {
-        // En MySQL crear una tabla no se deshace si la migración falla después: si un intento
-        // anterior la dejó a medias (sin quedar registrada), se descarta y se rehace completa.
-        // Solo puede tener la copia inicial de los PDF, que se vuelve a hacer aquí mismo.
-        Schema::dropIfExists('version_documentos');
-
         Schema::create('version_documentos', function (Blueprint $table) {
             $table->id();
             $table->morphs('documentable');
@@ -35,23 +25,6 @@ return new class extends Migration
             // Nombre corto: el automático pasa de los 64 caracteres que permite MySQL.
             $table->unique(['documentable_type', 'documentable_id', 'numero'], 'version_documentos_documento_numero_unique');
         });
-
-        foreach ([
-            [Mantenimiento::class, 'mantenimientos', 'pdf_informe'],
-            [Calibracion::class, 'calibracions', 'pdf_certificado'],
-        ] as [$clase, $tabla, $columna]) {
-            DB::table($tabla)->whereNotNull($columna)->orderBy('id')->get(['id', $columna, 'tenant_id', 'updated_at'])
-                ->each(fn (object $documento) => DB::table('version_documentos')->insert([
-                    'documentable_type' => $clase,
-                    'documentable_id' => $documento->id,
-                    'numero' => 0,
-                    'codigo' => VersionDocumento::codigoBase($clase, $documento->id),
-                    'ruta' => $documento->{$columna},
-                    'tenant_id' => $documento->tenant_id,
-                    'created_at' => $documento->updated_at,
-                    'updated_at' => $documento->updated_at,
-                ]));
-        }
     }
 
     /**

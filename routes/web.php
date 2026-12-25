@@ -134,6 +134,14 @@ Route::middleware(['signed', 'throttle:seguimiento'])->group(function () {
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
     Route::post('recorridos/{recorrido}', RecorridoController::class)->name('recorridos.visto');
+
+    Route::get('password-change', [ForcePasswordChangeController::class, 'edit'])->name('password-change.edit');
+    Route::put('password-change', [ForcePasswordChangeController::class, 'update'])
+        ->middleware('throttle:6,1')
+        ->name('password-change.update');
+});
+
+Route::middleware(['auth', EnsureUserHasActiveTenant::class])->group(function () {
     Route::get('dashboard/indicadores/tiempos-atencion', [IndicadoresDashboardController::class, 'tiemposAtencion'])->name('dashboard.indicadores.tiempos-atencion');
     Route::get('dashboard/indicadores/desempeno-tecnicos', [IndicadoresDashboardController::class, 'desempenoTecnicos'])->name('dashboard.indicadores.desempeno-tecnicos');
     Route::get('dashboard/indicadores/cumplimiento', [IndicadoresDashboardController::class, 'cumplimiento'])->name('dashboard.indicadores.cumplimiento');
@@ -150,13 +158,6 @@ Route::middleware(['auth'])->group(function () {
     Route::put('dashboard/objetivos-mensuales/{modulo}', [ObjetivosMensualesDashboardController::class, 'store'])->name('dashboard.objetivos-mensuales.store');
     Route::delete('dashboard/objetivos-mensuales/{modulo}/{anio}/{tipoEquipo}', [ObjetivosMensualesDashboardController::class, 'destroy'])->whereNumber(['anio', 'tipoEquipo'])->name('dashboard.objetivos-mensuales.destroy');
 
-    Route::get('password-change', [ForcePasswordChangeController::class, 'edit'])->name('password-change.edit');
-    Route::put('password-change', [ForcePasswordChangeController::class, 'update'])
-        ->middleware('throttle:6,1')
-        ->name('password-change.update');
-});
-
-Route::middleware(['auth', EnsureUserHasActiveTenant::class])->group(function () {
     Route::singleton('empresa', EmpresaController::class)
         ->creatable()
         ->destroyable()

@@ -22,14 +22,6 @@ return new class extends Migration
 
             $table->unique(['tenant_id', 'tipo', 'nombre']);
         });
-
-        Schema::table('recordatorios', function (Blueprint $table) {
-            // Null: se usa la plantilla predeterminada (asunto_* y mensaje_* del recordatorio).
-            $table->foreignId('plantilla_cliente_id')->nullable()->after('mensaje_bahia')
-                ->constrained('recordatorio_plantillas')->nullOnDelete();
-            $table->foreignId('plantilla_bahia_id')->nullable()->after('plantilla_cliente_id')
-                ->constrained('recordatorio_plantillas')->nullOnDelete();
-        });
     }
 
     /**
@@ -37,11 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('recordatorios', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('plantilla_cliente_id');
-            $table->dropConstrainedForeignId('plantilla_bahia_id');
-        });
-
         Schema::dropIfExists('recordatorio_plantillas');
     }
 };

@@ -25,6 +25,9 @@ return new class extends Migration
             $table->decimal('temperatura', 10, 2)->nullable();
             $table->decimal('humedad', 10, 2)->nullable();
             $table->foreignId('procedimiento_id')->nullable()->constrained('procedimiento_calibracions')->onDelete('cascade');
+            // Los equipos patrón de referencia usados en la calibración (lista de IDs de equipos),
+            // que el certificado muestra en su tabla de trazabilidad.
+            $table->json('trazabilidad')->nullable();
             $table->boolean('ajustes_requeridos')->default(false);
             $table->enum('estado_calibracion', ['PENDIENTE', 'EN_PROCESO', 'FINALIZADO', 'DEVOLVER_MANTENIMIENTO', 'FUERA_DE_SERVICIO'])->default('PENDIENTE');
             // Se define al finalizar: true = Aprobado, false = No aprobado. Nulo mientras tanto
@@ -33,6 +36,9 @@ return new class extends Migration
             $table->boolean('firmado')->default(false);
             $table->foreignId('novedad_id')->nullable()->constrained('novedads')->onDelete('cascade');
             $table->string('pdf_certificado')->nullable(); // Certificado PDF generado al finalizar
+            // Si el certificado no lo genera el sistema sino que se adjuntó el PDF que entregó un
+            // banco externo (ver GenerarCertificadoCalibracion::adjuntar()).
+            $table->boolean('certificado_externo')->default(false);
             $table->foreignId('tenant_id')->constrained('tenants')->onDelete('cascade');
             $table->timestamps();
             $table->softDeletes();

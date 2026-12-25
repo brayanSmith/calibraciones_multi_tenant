@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('equipos', function (Blueprint $table) {
             $table->id();
-            $table->string('codigo')->unique();
+            $table->string('codigo');
             $table->foreignId('tipo_equipo_id')->constrained('tipo_equipos')->onDelete('cascade');
             $table->enum('tipo_tecnologia', ['ANALOGICO', 'DIGITAL']);
             $table->string('modelo');
@@ -33,6 +33,9 @@ return new class extends Migration
             $table->foreignId('tenant_id')->constrained('tenants')->onDelete('cascade');
             $table->timestamps();
             $table->softDeletes();
+
+            // El código identifica al equipo dentro del tenant: otro laboratorio puede usar el mismo.
+            $table->unique(['tenant_id', 'codigo']);
         });
     }
 

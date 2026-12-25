@@ -17,7 +17,12 @@ return new class extends Migration
             $table->integer('indice');
             $table->foreignId('item_id')->constrained('items')->onDelete('cascade');
             $table->decimal('cantidad_solicitada', 10, 2);
+            // Cada ítem de la Solped puede quedar en una OC distinta, liberada en su fecha.
+            $table->string('numero_oc')->nullable();
+            $table->date('fecha_liberacion_oc')->nullable();
             $table->decimal('cantidad_recibida', 10, 2)->nullable();
+            // Con entregas parciales, cada ítem puede llegar con su propia nota de ingreso.
+            $table->string('nota_ingreso')->nullable();
             $table->date('fecha_estimada_entrega')->nullable();
             $table->date('fecha_recepcion')->nullable();
             $table->string('estado_item');

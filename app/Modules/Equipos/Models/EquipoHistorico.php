@@ -63,7 +63,7 @@ class EquipoHistorico extends Model
      */
     public static function nombreArchivoAdjunto(string $nombreOriginal): string
     {
-        return Str::random(8).'-'.basename(str_replace('\\', '/', $nombreOriginal));
+        return Str::random(40).'-'.basename(str_replace('\\', '/', $nombreOriginal));
     }
 
     /**

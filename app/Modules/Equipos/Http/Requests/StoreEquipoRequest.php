@@ -45,7 +45,7 @@ class StoreEquipoRequest extends FormRequest
         $tenantId = $this->user()->tenant_id;
 
         return [
-            'codigo' => ['required', 'string', 'max:255', Rule::unique('equipos', 'codigo')],
+            'codigo' => ['required', 'string', 'max:255', Rule::unique('equipos', 'codigo')->where('tenant_id', $tenantId)],
             'tipo_equipo_id' => ['required', Rule::exists('tipo_equipos', 'id')->where('tenant_id', $tenantId)],
             'tipo_tecnologia' => ['required', 'in:ANALOGICO,DIGITAL'],
             'modelo' => ['required', 'string', 'max:255'],

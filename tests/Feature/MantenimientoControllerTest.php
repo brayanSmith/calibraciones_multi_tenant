@@ -504,7 +504,7 @@ test('al finalizar un mantenimiento se genera y guarda su informe PDF', function
 
     $ruta = $mantenimiento->refresh()->pdf_informe;
 
-    expect($ruta)->toBe("informes/mantenimientos/{$this->tenant->id}/mantenimiento-{$mantenimiento->id}.pdf");
+    expect($ruta)->toMatch("#^informes/mantenimientos/{$this->tenant->id}/mantenimiento-{$mantenimiento->id}-[A-Za-z0-9]{40}\.pdf$#");
     Storage::disk('public')->assertExists($ruta);
     expect(Storage::disk('public')->get($ruta))->toStartWith('%PDF');
 });
@@ -680,7 +680,7 @@ test('al corregir un mantenimiento finalizado se emite el informe -A y se conser
 
     expect($mantenimiento->versiones->pluck('codigo')->all())->toBe([$codigoBase, "{$codigoBase}-A"])
         ->and($mantenimiento->versiones->last()->user_id)->toBe($this->admin->id)
-        ->and($mantenimiento->pdf_informe)->toBe("informes/mantenimientos/{$this->tenant->id}/mantenimiento-{$mantenimiento->id}-a.pdf");
+        ->and($mantenimiento->pdf_informe)->toMatch("#^informes/mantenimientos/{$this->tenant->id}/mantenimiento-{$mantenimiento->id}-a-[A-Za-z0-9]{40}\.pdf$#");
     Storage::disk('public')->assertExists($original);
     Storage::disk('public')->assertExists($mantenimiento->pdf_informe);
 });

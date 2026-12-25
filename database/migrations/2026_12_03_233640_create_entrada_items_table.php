@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('entrada_items', function (Blueprint $table) {
             $table->id();
             $table->foreignId('item_id')->constrained('items')->onUpdate('cascade')->onDelete('cascade');
+            // La entrada que generó la entrega (parcial o finalizada) de un ítem de una compra.
+            $table->foreignId('detalle_compra_id')->nullable()->unique()->constrained('detalle_compras')->nullOnDelete();
             $table->decimal('cantidad', 10, 2);
             $table->decimal('precio_unitario', 10, 2);
             $table->decimal('precio_total', 10, 2);

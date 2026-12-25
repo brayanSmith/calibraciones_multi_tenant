@@ -47,7 +47,7 @@ class UpdateEquipoRequest extends FormRequest
         $tenantId = $equipo->tenant_id;
 
         return [
-            'codigo' => ['required', 'string', 'max:255', Rule::unique('equipos', 'codigo')->ignore($equipo->id)],
+            'codigo' => ['required', 'string', 'max:255', Rule::unique('equipos', 'codigo')->where('tenant_id', $tenantId)->ignore($equipo->id)],
             'tipo_equipo_id' => ['required', Rule::exists('tipo_equipos', 'id')->where('tenant_id', $tenantId)],
             'tipo_tecnologia' => ['required', 'in:ANALOGICO,DIGITAL'],
             'modelo' => ['required', 'string', 'max:255'],

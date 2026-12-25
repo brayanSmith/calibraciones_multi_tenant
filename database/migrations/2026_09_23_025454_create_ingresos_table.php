@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('ingresos', function (Blueprint $table) {
             $table->id();
+            // Código aleatorio (no adivinable) que se le envía al cliente al recibir sus
+            // equipos, para consultarlos sin iniciar sesión.
+            $table->string('codigo', 20)->nullable()->unique();
             $table->foreignId('bahia_id')->constrained('bahias')->onDelete('cascade');
             $table->date('desde'); // campo de filtro
             $table->date('hasta'); // campo de filtro

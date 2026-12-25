@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('servicio_terceros', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('orden_trabajo_id')->constrained('orden_trabajos')->onDelete('cascade');
+            // Nulo en el certificado inicial de un patrón de referencia: se registra sin orden de
+            // trabajo, ligado directamente al equipo (equipo_id).
+            $table->foreignId('orden_trabajo_id')->nullable()->constrained('orden_trabajos')->onDelete('cascade');
+            $table->foreignId('equipo_id')->nullable()->constrained('equipos')->cascadeOnDelete();
             $table->date('fecha_programada')->nullable();
             $table->date('fecha_realizacion')->nullable();
             $table->enum('tipo_servicio', ['MANTENIMIENTO', 'CALIBRACION']);
@@ -22,8 +25,12 @@ return new class extends Migration
             // Solo en servicios de mantenimiento; ambos opcionales.
             $table->string('codigo_compra', 50)->nullable();
             $table->string('codigo_despacho', 50)->nullable();
+            // El número del certificado (o informe) que entregó el tercero y la fecha en que
+            // realmente hizo el servicio.
+            $table->string('numero_certificado', 100)->nullable();
+            $table->date('fecha_servicio')->nullable();
             $table->enum('estado_servicio', ['PENDIENTE', 'EN_PROCESO', 'FINALIZADO'])->default('PENDIENTE');
-            $table->enum('estado_final_equipo', ['APROBADO', 'RECHAZADO'])->nullable();
+            $table->enum('estado_final_equipo', ['APROBADO', 'FUERA_DE_SERVICIO'])->nullable();
             $table->boolean('re_agendar')->default(false);
             $table->foreignId('tenant_id')->constrained('tenants')->onDelete('cascade');
             $table->timestamps();
